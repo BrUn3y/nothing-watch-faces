@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Dot Dial · Watch face preview</title>
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="metrics.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <main>
+    <figure class="watch">
+      <canvas id="face" width="466" height="466" role="img" aria-label="Dot Dial watch face"></canvas>
+      <noscript><img src="overview.png" width="466" height="466" alt="Dot Dial watch face"></noscript>
+    </figure>
+
+    <section class="controls" aria-labelledby="title">
+      <p class="model">HUAWEI WATCH GT 6 PRO</p>
+      <h1 id="title">Dot Dial</h1>
+      <fieldset class="mode">
+        <legend>Display mode</legend>
+        <label><input type="radio" name="mode" value="normal" checked> Watch face</label>
+        <label><input type="radio" name="mode" value="aod"> Always-on</label>
+      </fieldset>
+      <fieldset id="panels" class="mode">
+        <legend>Layout</legend>
+        <label><input type="radio" name="panel" value="overview" checked> Overview</label>
+        <label><input type="radio" name="panel" value="activity"> Activity</label>
+        <label><input type="radio" name="panel" value="outdoors"> Outdoors</label>
+        <label><input type="radio" name="panel" value="recovery"> Recovery</label>
+      </fieldset>
+      <fieldset id="samples" class="samples">
+        <legend>Sample data</legend>
+        <label for="battery">Battery <output id="battery-value" for="battery">78%</output></label>
+        <input id="battery" type="range" min="0" max="100" value="78">
+        <label for="steps">Steps <output id="steps-value" for="steps">6482 / 10000</output></label>
+        <input id="steps" type="range" min="0" max="20000" value="6482">
+        <label for="temperature">Temperature <output id="temperature-value" for="temperature">22°C</output></label>
+        <input id="temperature" type="range" min="-40" max="50" value="22">
+        <label for="weather">Weather condition</label>
+        <select id="weather">
+          <option value="01-sunny">Sunny</option>
+          <option value="02-clear-night">Clear night</option>
+          <option value="03-mostly-sunny" selected>Mostly sunny</option>
+          <option value="05-overcast">Overcast</option>
+          <option value="08-rain">Rain</option>
+          <option value="15-thundershower">Thunderstorm</option>
+          <option value="18-snow">Snow</option>
+          <option value="26-fog">Fog</option>
+          <option value="00-unknown">Unavailable</option>
+        </select>
+        <label class="notification-sample"><input id="notifications" type="checkbox"> Unread notifications</label>
+      </fieldset>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

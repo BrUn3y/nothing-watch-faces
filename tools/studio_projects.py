@@ -8,7 +8,7 @@ from pathlib import Path
 from shutil import copytree
 import xml.etree.ElementTree as ET
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from collection import NAMES, SIZE, build_collection, text_sprite
 
@@ -97,12 +97,30 @@ def build_config(elements, destination):
     ET.ElementTree(output).write(destination, encoding="utf-8", xml_declaration=True)
 
 
+def write_previews(output, face):
+    cover = Image.open(Path(__file__).resolve().parents[1] / "faces" / face.slug / "cover.png")
+    mask = Image.new("L", cover.size)
+    ImageDraw.Draw(mask).ellipse((0, 0, SIZE - 1, SIZE - 1), fill=255)
+    cover.putalpha(mask)
+    res_path = output / "watchface/res"
+    cover.save(res_path / "A100_000.png", optimize=True)
+    small = cover.resize((250, 250), Image.Resampling.LANCZOS)
+    small.save(res_path / "A100_001.png", optimize=True)
+    for filename, side in (("cover.jpg", 960), ("icon_small.jpg", 390), ("res.png", 250)):
+        image = Image.new("RGB", cover.size, "white")
+        image.paste(cover, mask=mask)
+        image = image.resize((side, side), Image.Resampling.LANCZOS)
+        image.save(output / "preview" / filename, quality=90, optimize=True)
+
+
 def build_project(template, face):
     title, description = NAMES[face.slug]
     output = template.with_name(title)
     if output.exists():
         raise FileExistsError(output)
     copytree(template, output, ignore=lambda _, names: [n for n in names if n == ".DS_Store"])
+    face.write()
+    write_previews(output, face)
     resources = output / "watchface/res"
     model_path = output / ".design/model.json"
     model = json.loads(model_path.read_text().replace(f"/{template.name}/", f"/{title}/"))
@@ -184,8 +202,8 @@ def build_project(template, face):
     sections["Widget"]["containers"] = active
     reindex(active)
 
-    human_title = face.slug.replace("-", " ").title()
-    model["description"].update(title=title, titleCN=human_title, briefInfo=json.dumps({"en_US": description}))
+    short_title = face.slug.split("-")[0].title()
+    model["description"].update(title=title, titleCN=short_title, briefInfo=json.dumps({"en_US": description}))
     model_path.write_text(json.dumps(model, ensure_ascii=False, indent=2), encoding="utf-8")
     info_path = output / ".design/.projectInfo"
     info = json.loads(info_path.read_text())
@@ -193,7 +211,7 @@ def build_project(template, face):
     info_path.write_text(json.dumps(info), encoding="utf-8")
     for path in (output / "description.xml", output / "watchface/watch_face_info.xml"):
         root = ET.parse(path)
-        for tag, value in (("title", title), ("title-cn", human_title),
+        for tag, value in (("title", title), ("title-cn", short_title),
                            ("briefinfo", model["description"]["briefInfo"])):
             root.find(tag).text = value
         root.write(path, encoding="utf-8", xml_declaration=True)

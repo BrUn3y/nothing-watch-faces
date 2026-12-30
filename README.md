@@ -1,4 +1,20 @@
-# Dot Dial for Huawei Watch GT 6 Pro
+# Dot Dial Collection
+
+Five 466 × 466 watch faces for Huawei Watch GT 6 Pro, inspired by the dot-matrix typography and restrained red accents of Nothing OS. [Browse the English gallery](https://brun3y.github.io/nothing-watch-faces/)
+
+| Watch face | Layout | Preview | Theme Studio export |
+| --- | --- | --- | --- |
+| Dot Dial | Daily overview, solar times, activity and health | [Interactive preview](https://brun3y.github.io/nothing-watch-faces/preview/) | [DotDialGT6Pro.hwt](DotDialGT6Pro.hwt) |
+| Paper Dot | Off-white time and activity panels with a dark rim | [Cover](faces/paper-dot/cover.png) | [PaperDotGT6Pro.hwt](PaperDotGT6Pro.hwt) |
+| Pulse Grid | Stacked time with red minutes, steps and heart rate | [Cover](faces/pulse-grid/cover.png) | [PulseGridGT6Pro.hwt](PulseGridGT6Pro.hwt) |
+| Solar Arc | Sunrise, sunset, altitude and pressure | [Cover](faces/solar-arc/cover.png) | [SolarArcGT6Pro.hwt](SolarArcGT6Pro.hwt) |
+| Mono Stack | Oversized stacked digits with date and weather | [Cover](faces/mono-stack/cover.png) | [MonoStackGT6Pro.hwt](MonoStackGT6Pro.hwt) |
+
+The HWT files are for local testing with Huawei Health. Theme Studio displayed layer warnings for Developer Alliance review. Installation on a physical watch is pending.
+
+Run `python3 tools/collection.py` to regenerate the four new covers and backgrounds using Pillow and the macOS Menlo font. With the existing `DotDialGT6Pro` project available in Theme Studio's workspace, run `python3 tools/studio_projects.py /path/to/DotDialGT6Pro` to generate editable sibling projects. The script creates new folders and stops if a destination already exists. Open each project in Huawei Theme Studio and use its Export workflow to build an HWT.
+
+## Original Dot Dial
 
 A 466 × 466 px digital watch face inspired by Nothing OS. The main layout keeps the time and seconds in the center, with the date, weather and solar times above it. Steps and distance are the largest readings below the time. A dotted rim displays battery charge, and a short red arc at the bottom follows progress toward the daily step goal. Always-on display (AOD) keeps the time visible with a smaller grey dot matrix.
 
@@ -47,7 +63,7 @@ The calendar icon and slash for the `DD/MM` date are part of the background artw
 | Pressure | Pressure in `hPa` | 233 | 387 | 83 |
 | Stress | Stress | 320 | 387 | 83 |
 
-Overview uses regular data layers in one watch face. Preview and export it as `DotDialOverview.hwt` once Theme Studio is available. The alternative panel layout below is a separate assembly option.
+Overview uses regular data layers in one watch face. Select Preview and Export to generate the HWT package. The alternative panel layout below is a separate assembly option.
 
 Theme Studio 11.0.20.310 exposes **Unread Msg → Selected Res → UnreadMsg State** in the GT editor. Place this layer at `(222, 26)`, using a transparent 22 × 22 PNG for **No unread messages** and `preview/notification.png` for **There are unread messages**. Use **Basic Information → Num of Info** to test the two states. This was verified in the editor. Detection on an actual watch still needs testing. [Managing notifications on a Huawei watch](https://consumer.huawei.com/en/support/content/en-us16066732/)
 
